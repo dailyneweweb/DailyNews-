@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DailyNews వెబ్ - మోత్కూరు</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#cc0000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Guntur:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f2ef;--card:#fff;--ink:#1b1a19;--mute:#6a6661;--line:#e3ded8;--red:#c00;--chip:#efeae4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141313;--card:#201e1d;--ink:#f1ede8;--mute:#a49f98;--line:#363330;--chip:#2c2927;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141313;--card:#201e1d;--ink:#f1ede8;--mute:#a49f98;--line:#363330;--chip:#2c2927;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hind Guntur",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:20}
+.wrap{max-width:1080px;margin:auto;padding:0 14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.mast{display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px}
+.logo{flex:1;font:800 24px/1.15 "Hind Guntur",sans-serif;color:var(--red)}
+.logo small{display:block;font:400 12px/1.3 "Hind Guntur",sans-serif;color:var(--mute)}
+#src{font-size:12px;color:var(--mute);white-space:nowrap}
+.ib{background:var(--chip);border:0;color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:16px;cursor:pointer}
+.tkbar{background:var(--red);color:#fff;display:flex;align-items:stretch}
+.tkbar>b{flex:none;background:#8f0000;padding:5px 12px;font:700 14px "Hind Guntur",sans-serif;display:flex;align-items:center;gap:6px}
+.tkbar>b::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.tk{flex:1;overflow:hidden;white-space:nowrap}
+.tkin{display:inline-block;padding:5px 0 5px 100%;animation:mq var(--dur,40s) linear infinite}
+.tkin:hover{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+.tkin button{background:none;border:0;color:#fff;font:500 15px "Hind Guntur",sans-serif;cursor:pointer;padding:0 6px}
+.tkin i{font-size:9px;opacity:.7;font-style:normal;margin:0 8px}
+@media (prefers-reduced-motion:reduce){.tkin{animation:none;padding-left:8px}.tk{overflow-x:auto}.tkbar>b::before{animation:none}}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink);padding:9px 14px 6px;font:500 15px "Hind Guntur",sans-serif;cursor:pointer}
+.tab[aria-pressed="true"]{border-color:var(--red);color:var(--red);font-weight:700}
+.tools{display:flex;gap:8px;align-items:center;padding-top:12px}
+.tools input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font:inherit}
+.areas{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.areas::-webkit-scrollbar{display:none}
+.ar{flex:none;background:var(--chip);color:var(--ink);border:0;border-radius:99px;padding:3px 13px;font:400 13px "Hind Guntur",sans-serif;cursor:pointer}
+.ar[aria-pressed="true"]{background:var(--red);color:#fff}
+main{padding-top:6px;padding-bottom:20px;zoom:var(--z,1)}
+.sh{display:flex;align-items:baseline;gap:10px;margin:14px 0 10px;border-left:5px solid var(--red);padding-left:10px}
+.sh b{font:800 22px/1.3 "Hind Guntur",sans-serif}
+.sh small{color:var(--mute)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.im{aspect-ratio:16/9;background:linear-gradient(135deg,#7a0000,#c00 55%,#ff7a59);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:42px}
+.bd{padding:12px 14px 10px;display:flex;flex-direction:column;flex:1}
+.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:12px;padding:0 10px;border-radius:99px}
+.c h2{font:800 19px/1.5 "Hind Guntur",sans-serif;margin:6px 0 4px}
+.c p{margin:0 0 8px;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mt{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.st{background:none;border:0;font-size:20px;color:var(--mute);cursor:pointer}
+.st.on{color:var(--red)}
+@media (min-width:720px){.grid{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr}.hero .im{aspect-ratio:auto;min-height:260px}.hero h2{font-size:27px}.hero p{-webkit-line-clamp:5}.mast{padding-top:10px}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.empty{text-align:center;color:var(--mute);padding:40px 10px;grid-column:1/-1}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:500 15px "Hind Guntur",sans-serif;text-decoration:none;cursor:pointer;background:var(--red);color:#fff}
+.btn.s{background:#1fa855}.btn.g{background:var(--chip);color:var(--ink)}
+footer{border-top:1px solid var(--line);background:var(--card);padding-top:18px;padding-bottom:90px;text-align:center;color:var(--mute);font-size:14px}
+footer a{color:var(--red);text-decoration:none;margin:0 6px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;background:#1fa855;color:#fff;text-decoration:none;font:500 15px "Hind Guntur",sans-serif;padding:10px 16px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.toast{position:fixed;left:50%;transform:translate(-50%,30px);bottom:calc(70px + env(safe-area-inset-bottom,0px));max-width:92%;background:#222;color:#fff;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;z-index:25;font-size:14px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:30}
+.bg.open{display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:720px;max-height:94%;overflow:auto;border-radius:16px 16px 0 0;padding:0 0 calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet .im{aspect-ratio:16/8;font-size:50px}
+.sheet .in{padding:14px 18px}
+.sheet h2{font:800 23px/1.5 "Hind Guntur",sans-serif;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.art{font-size:17px;line-height:1.85;margin:10px 0 18px;overflow-wrap:break-word;text-align:justify;text-justify:inter-word}.art img{display:block;margin:10px auto;max-width:100%;height:auto;border-radius:8px}
+.top{position:sticky;top:0;z-index:2;background:var(--card);padding:10px 14px;border-bottom:1px solid var(--line)}.art a{color:var(--red)}.art div,.art p{margin:0 0 .8em}
+button:focus-visible,.c:focus-visible,a:focus-visible{outline:3px solid #ff9a9a;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="logo">DailyNews వెబ్<small id="dt"></small></div>
+    <span id="src"></span>
+    <button class="ib" id="inst" hidden aria-label="యాప్ ఇన్‌స్టాల్ చేయండి">⬇</button>
+    <button class="ib" id="shr" aria-label="యాప్ షేర్ చేయండి">📤</button>
+    <button class="ib" id="theme" aria-label="డార్క్ మోడ్">🌙</button>
+  </div>
+  <div class="tkbar"><b>బ్రేకింగ్</b><div class="tk"><div class="tkin" id="tkin"></div></div></div>
+  <div class="wrap"><nav class="tabs" id="tabs"></nav></div>
+</header>
+<div class="wrap">
+  <div class="tools"><input id="q" type="search" placeholder="వార్తల కోసం వెతకండి" aria-label="వెతకండి"></div>
+  <div class="areas" id="areas"></div>
+  <main id="list" aria-live="polite"></main>
+</div>
+<footer><div class="wrap">
+  <div>📞 <a href="tel:9490536388">9490536388</a></div>
+  <div style="margin:6px 0"><a href="https://dailynewsmothkur.blogspot.com/p/about-us.html">About Us</a><a href="https://dailynewsmothkur.blogspot.com/p/contact-us.html">Contact Us</a><a href="https://dailynewsmothkur.blogspot.com/p/privacy-policy.html">Privacy Policy</a></div>
+  <div style="margin:6px 0;font-size:13px">iPhone: Safari లో షేర్ బటన్ → Add to Home Screen</div>
+  <div>© DailyNews వెబ్, మోత్కూరు</div>
+</div></footer>
+<a class="fab" id="fab" target="_blank" rel="noopener">📩 వార్తలు పంపండి</a>
+<div class="toast" id="toast" role="status"></div>
+<div class="bg" id="bg"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+
+<script>
+var SITE="https://dailynewsmothkur.blogspot.com";
+var CATS=["హోమ్","తాజా వార్తలు","రాజకీయం","క్రైమ్","విద్య","వైద్యం","పూజా కార్యక్రమాలు"];
+var IC={"తాజా వార్తలు":"📰","రాజకీయం":"🏛️","క్రైమ్":"🚨","విద్య":"🎓","వైద్యం":"🩺","పూజా కార్యక్రమాలు":"🛕"};
+var AREAS=[["అన్ని ప్రాంతాలు",""],["మోత్కూరు","మోత్కూ"],["గుండాల","గుండాల"],["అడ్డగూడూరు","అడ్డగూడూ"],["ఆత్మకూరు ఎం","ఆత్మకూ"],["శాలిగౌరారం","శాలిగౌరా"]];
+var NEWS=[];
+try{NEWS=JSON.parse(localStorage.getItem("dn_cache")||"[]")}catch(e){}
+var cat=CATS[0],area="",q="",showSaved=false,loadingCat=CATS[0],first=true,tkKey="",saved=[],fi=0,fsv=[1,1.15,1.3];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function strip(h){var d=new DOMParser().parseFromString(h,"text/html");return (d.body.textContent||"").replace(/\s+/g," ").trim()}
+try{saved=JSON.parse(localStorage.getItem("dn_saved")||"[]");fi=+localStorage.getItem("dn_fs")||0}catch(e){}
+function clean(h){
+  var d=new DOMParser().parseFromString(h||"","text/html");
+  d.querySelectorAll("script,style,iframe,object,embed,form,link,meta,base,noscript,svg").forEach(function(x){x.remove()});
+  d.querySelectorAll("a").forEach(function(a){if(/read more|#more/i.test((a.textContent||"")+" "+(a.getAttribute("href")||"")))a.remove()});
+  d.querySelectorAll("*").forEach(function(x){
+    Array.prototype.slice.call(x.attributes).forEach(function(a){
+      var k=a.name.toLowerCase(),v=a.value.trim();
+      if(k.indexOf("on")===0||k==="style"||k==="class"||k==="id"||k==="srcset"||k==="align")x.removeAttribute(a.name);
+      else if((k==="href"||k==="src")&&!/^(https?:|mailto:|tel:)/i.test(v))x.removeAttribute(a.name);
+    });
+    if(x.tagName==="A"){x.setAttribute("target","_blank");x.setAttribute("rel","noopener")}
+    if(x.tagName==="IMG"){x.setAttribute("src",(x.getAttribute("src")||"").replace(/^http:/i,"https:"));x.setAttribute("loading","lazy");x.removeAttribute("width");x.removeAttribute("height")}
+  });
+  return d.body.innerHTML;
+}
+function byU(u){return NEWS.filter(function(n){return n.u===u})[0]}
+
+function mapEntry(e){
+  var terms=(e.category||[]).map(function(x){return x.term}),
+  c=terms.filter(function(t){return CATS.indexOf(t)>0})[0]||"తాజా వార్తలు",
+  lk=(e.link||[]).filter(function(x){return x.rel==="alternate"})[0],
+  h=e.content?e.content.$t:(e.summary?e.summary.$t:""),
+  m=e.media$thumbnail?e.media$thumbnail.url.replace(/\/s\d+(-c)?\//,"/s640/"):((h.match(/<img[^>]+src=["']([^"']+)["']/i)||[])[1]||""),
+  dt=new Date(e.published.$t);
+  return {t:e.title.$t,c:c,l:terms.join(" "),d:dt.toLocaleDateString("te-IN",{day:"numeric",month:"long"}),p:dt.getTime(),s:strip(h).slice(0,360),h:clean(h),u:lk?lk.href:SITE,i:/^https:\/\//.test(m)?m:""};
+}
+function merge(list,lab,reset){
+  var add=[];
+  if(reset){var ks={};list.forEach(function(n){ks[n.u]=1});NEWS=NEWS.filter(function(n){return ks[n.u]})}
+  list.forEach(function(n){var x=byU(n.u);if(!x){NEWS.push(n);add.push(n)}else{x.h=n.h;x.s=n.s;if(n.i)x.i=n.i;if(n.p)x.p=n.p;x.l=n.l;x.c=n.c;if(lab&&x.l.indexOf(lab)<0)x.l+=" "+lab}});
+  NEWS.sort(function(a,b){return b.p-a.p});
+  return add;
+}
+function getFeed(path,lab,cb,reset){
+  var cbn="jp"+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement("script"),done=false,to=setTimeout(function(){fin(null)},15000);
+  function fin(v){if(done)return;done=true;clearTimeout(to);delete window[cbn];sc.remove();cb(v)}
+  window[cbn]=function(j){var r=null;try{r=merge((j.feed.entry||[]).map(mapEntry),lab,reset)}catch(e){}fin(r)};
+  sc.onerror=function(){fin(null)};
+  sc.src=SITE+"/feeds/posts/default"+path+"?alt=json-in-script&max-results=100&callback="+cbn;
+  document.head.appendChild(sc);
+}
+// New posts: the page checks the blog every minute, adds new stories on top and the ticker picks them up
+function poll(){
+  getFeed("","",function(a){
+    if(loadingCat===CATS[0])loadingCat="";
+    if(a===null){$("src").textContent="ఆఫ్‌లైన్";render();return}
+    $("src").textContent="● లైవ్";
+    if(a.length&&!first)toast(a[0].t);
+    first=false;
+    try{localStorage.setItem("dn_cache",JSON.stringify(NEWS.slice(0,40)))}catch(e){}
+    render();tick();
+  },true);
+}
+function loadCat(c){
+  if(c===CATS[0])return;
+  loadingCat=c;render();
+  getFeed("/-/"+encodeURIComponent(c),c,function(){loadingCat="";render();tick()});
+}
+function list(){
+  var s=q.toLowerCase();
+  return NEWS.filter(function(n){
+    return (showSaved?saved.indexOf(n.u)>-1:(cat===CATS[0]||n.c===cat||(n.l||"").indexOf(cat)>-1))&&(!s||(n.t+n.s).toLowerCase().indexOf(s)>-1)&&(!area||(n.t+n.s+(n.l||"")).indexOf(area)>-1);
+  });
+}
+function card(n,big){
+  var on=saved.indexOf(n.u)>-1;
+  return '<div class="c'+(big?' hero':'')+'" tabindex="0" role="button" data-u="'+esc(n.u)+'"><div class="im"'+(n.i?' style="background-image:url(&quot;'+esc(n.i)+'&quot;)"':'')+'>'+(n.i?'':(IC[n.c]||"📰"))+'</div><div class="bd"><span class="tag">'+esc(n.c)+'</span><h2>'+esc(n.t)+'</h2><p>'+esc(n.s)+'</p><div class="mt"><span>'+esc(n.d)+'</span></div></div></div>';
+}
+function render(){
+  var a=list(),h='<div class="sh"><b>'+esc(showSaved?"సేవ్ చేసినవి":cat)+'</b><small>'+a.length+' వార్తలు</small></div>';
+  if(!a.length){
+    var go=cat===CATS[0]||showSaved?SITE:SITE+"/search/label/"+encodeURIComponent(cat);
+    h+='<div class="empty">'+(loadingCat===cat?"లోడ్ అవుతోంది...":'ఈ విభాగంలో వార్తలు ఇక్కడ లేవు.<br><br><a class="btn" target="_blank" rel="noopener" href="'+esc(go)+'">బ్లాగ్‌లో చూడండి</a>')+'</div>';
+  }else h+='<div class="grid">'+a.map(function(n,i){return card(n,i===0)}).join("")+'</div>';
+  $("list").innerHTML=h;
+  document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-pressed",String(!showSaved&&b.textContent===cat))});
+  document.querySelectorAll(".ar").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-a")===area))});
+}
+function tick(){
+  var t=NEWS.slice(0,12),k=t.map(function(n){return n.u}).join();
+  if(k===tkKey)return;tkKey=k;
+  $("tkin").innerHTML=t.map(function(n){return '<button data-u="'+esc(n.u)+'">'+esc(n.t)+'</button>'}).join('<i>●</i>');
+  $("tkin").style.setProperty("--dur",Math.max(30,$("tkin").textContent.length*0.28)+"s");
+}
+function toast(t){var e=$("toast");e.textContent="🔴 కొత్త వార్త: "+t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},6000)}
+var sheetOpen=false;
+function openSheet(u){
+  var n=byU(u);if(!n)return;
+  var hasImg=(n.h||"").indexOf("<img")>-1;
+  $("sheet").innerHTML='<div class="top"><button class="btn g bk">← వెనక్కి వెళ్ళండి</button></div>'+(n.i&&!hasImg?'<div class="im" style="background-image:url(&quot;'+esc(n.i)+'&quot;)"></div>':'')+'<div class="in"><span class="tag">'+esc(n.c)+'</span> <small style="color:var(--mute)">'+esc(n.d)+'</small><h2>'+esc(n.t)+'</h2><div class="art">'+(n.h||'<p>'+esc(n.s)+'</p>')+'</div><div class="row"><a class="btn s" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='+encodeURIComponent(n.t+" - "+n.u)+'">వాట్సప్ షేర్</a><button class="btn g bk">← వెనక్కి వెళ్ళండి</button></div></div>';
+  $("bg").classList.add("open");$("sheet").scrollTop=0;
+  document.querySelectorAll(".bk").forEach(function(b){b.onclick=close});
+  if(!sheetOpen){sheetOpen=true;try{history.pushState({s:1},"")}catch(e){}}
+}
+function close(){
+  if(!sheetOpen)return;
+  sheetOpen=false;$("bg").classList.remove("open");
+  try{if(history.state&&history.state.s)history.back()}catch(e){}
+}
+window.addEventListener("popstate",function(){if(sheetOpen){sheetOpen=false;$("bg").classList.remove("open")}});
+
+$("tabs").innerHTML=CATS.map(function(c){return '<button class="tab" aria-pressed="false">'+c+'</button>'}).join("");
+$("areas").innerHTML=AREAS.map(function(a){return '<button class="ar" data-a="'+a[1]+'" aria-pressed="false">'+a[0]+'</button>'}).join("");
+$("tabs").onclick=function(e){if(e.target.classList.contains("tab")){cat=e.target.textContent;showSaved=false;render();loadCat(cat)}};
+$("areas").onclick=function(e){var b=e.target.closest(".ar");if(b){area=b.getAttribute("data-a");render()}};
+$("q").oninput=function(){q=this.value.trim();render()};
+$("list").onclick=function(e){
+  var s=e.target.getAttribute("data-s");
+  if(s){var k=saved.indexOf(s);k>-1?saved.splice(k,1):saved.push(s);try{localStorage.setItem("dn_saved",JSON.stringify(saved))}catch(x){}render();return}
+  var c=e.target.closest(".c");if(c)openSheet(c.getAttribute("data-u"));
+};
+$("list").onkeydown=function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("c")){e.preventDefault();openSheet(e.target.getAttribute("data-u"))}};
+$("tkin").onclick=function(e){var b=e.target.closest("button");if(b)openSheet(b.getAttribute("data-u"))};
+$("bg").onclick=function(e){if(e.target===$("bg"))close()};
+document.onkeydown=function(e){if(e.key==="Escape")close()};
+$("theme").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")};
+function setFs(){document.documentElement.style.setProperty("--z",fsv[fi])}
+$("fab").href="https://wa.me/919490536388?text="+encodeURIComponent("నమస్కారం, DailyNews కు ఒక వార్త పంపుతున్నాను: ");
+$("dt").textContent=new Date().toLocaleDateString("te-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+var dp=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("inst").hidden=false});
+window.addEventListener("appinstalled",function(){$("inst").hidden=true});
+$("inst").onclick=function(){if(dp){dp.prompt();dp=null;$("inst").hidden=true}};
+$("shr").onclick=function(){var u=location.href.split("#")[0],t="DailyNews వెబ్ యాప్ - మోత్కూరు వార్తలు";if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(t+" "+u),"_blank")};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+render();tick();poll();setInterval(poll,60000);
+</script>
+</body>
+</html>
